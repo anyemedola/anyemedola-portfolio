@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bodoni_Moda, Hanken_Grotesk } from 'next/font/google';
+import { Bodoni_Moda, Hanken_Grotesk, Pinyon_Script } from 'next/font/google';
 import Script from 'next/script';
 import Providers from './providers';
 import JsonLd from '@/components/seo/JsonLd';
@@ -17,6 +17,13 @@ const hankenGrotesk = Hanken_Grotesk({
   weight: ['300', '400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-hanken',
+  display: 'swap',
+});
+
+const pinyonScript = Pinyon_Script({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-script',
   display: 'swap',
 });
 
@@ -92,7 +99,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bodoniModa.variable} ${hankenGrotesk.variable}`}>
+    <html lang="en" className={`${bodoniModa.variable} ${hankenGrotesk.variable} ${pinyonScript.variable}`}>
       <body>
         <JsonLd />
         <Providers>{children}</Providers>

@@ -52,8 +52,10 @@ describe('ContentCreator', () => {
     expect(screen.getByTestId('lang-toggle')).toBeInTheDocument();
   });
 
-  it('renders the hero handle and stats', () => {
+  it('renders the hero name logo, tagline and stats', () => {
     render(<ContentCreator />);
+    expect(screen.getByRole('heading', { level: 1, name: `${en.hero.firstName} ${en.hero.lastName}` })).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(en.hero.tagline[0]))).toBeInTheDocument();
     expect(screen.getByText(en.hero.handle)).toBeInTheDocument();
     expect(screen.getByText(en.stats.stat1Num)).toBeInTheDocument();
   });
@@ -61,18 +63,30 @@ describe('ContentCreator', () => {
   it('renders the About section copy', () => {
     render(<ContentCreator />);
     expect(screen.getByRole('heading', { name: en.about.title })).toBeInTheDocument();
-    expect(screen.getByText(en.about.p1)).toBeInTheDocument();
+    expect(screen.getByText(/five languages/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: en.niches.title })).toBeInTheDocument();
+    Object.entries(en.niches.items).forEach(([slug, niche]) => {
+      expect(screen.getByRole('link', { name: niche.label })).toHaveAttribute('href', `/content-creator/${slug}`);
+    });
   });
 
-  it('renders the carousel posts', () => {
+  it('hides the carousel and reels sections', () => {
     render(<ContentCreator />);
-    expect(screen.getByText(en.carousel.posts[0].desc)).toBeInTheDocument();
-    expect(screen.getByText(en.carousel.posts[2].desc)).toBeInTheDocument();
+    expect(screen.queryByText(en.carousel.posts[0].desc)).not.toBeInTheDocument();
+    expect(screen.queryByText(en.videos.items[0].title)).not.toBeInTheDocument();
   });
 
-  it('renders the featured reel items', () => {
+  it('renders the viral videos with their view counts', () => {
     render(<ContentCreator />);
-    expect(screen.getByText(en.videos.items[0].title)).toBeInTheDocument();
+    expect(screen.getByText(en.stats.title)).toBeInTheDocument();
+    expect(screen.getByText(en.stats.viral.title)).toBeInTheDocument();
+    expect(screen.getByText('4.4M')).toBeInTheDocument();
+    expect(screen.getByAltText('In Italy we say…')).toBeInTheDocument();
+  });
+
+  it('hides the services & packages section', () => {
+    render(<ContentCreator />);
+    expect(screen.queryByText(en.packages.lead)).not.toBeInTheDocument();
   });
 
   it('renders the brand collaboration logos', () => {

@@ -14,6 +14,7 @@ export const CARD_ICON_COLOR = tokens.warmBrownLight;
 
 const FONT_HEADING = "'Bodoni Moda', var(--font-bodoni), serif";
 const FONT_BODY = "'Hanken Grotesk', var(--font-hanken), sans-serif";
+const FONT_SCRIPT = "var(--font-script), 'Pinyon Script', cursive";
 
 /* ───────────────────────── top bar ───────────────────────── */
 
@@ -90,117 +91,405 @@ export const HeroHeader = styled('header')({
   scrollMarginTop: 70,
 });
 
-export const HeroInner = styled(SectionInner)({
+export const HeroInner = styled('div')({
+  flex: 1,
+  display: 'flex',
+  width: '100%',
+});
+
+export const HeroCard = styled('div')({
+  position: 'relative',
+  flex: 1,
+  width: '100%',
+  minHeight: 520,
   display: 'flex',
   alignItems: 'center',
+  background: tokens.cream,
+  overflow: 'hidden',
+  '@media (max-width: 900px)': { flexDirection: 'column', alignItems: 'stretch', minHeight: 0 },
+});
+
+export const HeroRibbon = styled('svg')({
+  position: 'absolute',
+  inset: 0,
   width: '100%',
-  padding: '104px 40px 40px',
-  '@media (max-width: 900px)': { padding: '96px 22px 32px' },
+  height: '100%',
+  pointerEvents: 'none',
+  '& path': { stroke: tokens.goldLight, strokeWidth: 52, strokeLinecap: 'round', opacity: 0.55 },
+  filter: 'blur(1.5px)',
 });
 
-export const HeroGrid = styled('div')({
-  width: '100%',
-  display: 'grid',
-  gridTemplateColumns: '1.1fr .9fr',
-  gap: 48,
-  alignItems: 'center',
-  '@media (max-width: 900px)': { gridTemplateColumns: '1fr', gap: 32 },
-});
-
-export const HeroEyebrow = styled('div')({
-  fontFamily: FONT_BODY,
-  fontSize: 13,
-  fontWeight: 700,
-  letterSpacing: '.3em',
-  textTransform: 'uppercase',
-  color: tokens.rose,
-  marginBottom: 16,
-});
-
-export const HeroHandle = styled('h1')({
-  fontFamily: FONT_HEADING,
-  fontWeight: 900,
-  fontSize: 'clamp(52px, 6vw, 84px)',
-  lineHeight: 1,
-  letterSpacing: '-0.01em',
-  color: tokens.ink,
-  margin: '0 0 16px',
-});
-
-export const HeroHandle2 = styled('div')({
-  fontFamily: FONT_BODY,
-  fontWeight: 700,
-  fontSize: 17,
-  color: tokens.goldLight,
-  background: tokens.gold,
-  display: 'inline-block',
-  padding: '5px 14px',
-  borderRadius: 20,
-  marginBottom: 20,
-});
-
-export const HeroBody = styled('div')({
-  fontFamily: FONT_BODY,
-  fontSize: 16,
-  lineHeight: 1.6,
-  color: tokens.warmBrown,
-  maxWidth: 460,
-  marginBottom: 28,
+export const HeroBrand = styled('div')({
+  position: 'relative',
+  zIndex: 1,
+  width: '48%',
   display: 'flex',
   flexDirection: 'column',
-  gap: 12,
-  '& p': { margin: 0 },
+  alignItems: 'center',
+  textAlign: 'center',
+  padding: '56px 24px',
+  '@media (max-width: 900px)': { width: '100%', padding: '48px 22px 8px' },
+});
+
+export const HeroLogo = styled('h1')({
+  margin: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  lineHeight: 1,
+  color: tokens.roseDeep,
+  fontFamily: FONT_HEADING,
+  fontWeight: 400,
+});
+
+export const HeroLogoFirst = styled('span')({
+  fontSize: 'clamp(88px, 11vw, 160px)',
+  letterSpacing: '-0.01em',
+  textTransform: 'uppercase',
+  lineHeight: 0.9,
+  marginRight: '0.35em',
+});
+
+export const HeroLogoLast = styled('span')({
+  fontSize: 'clamp(84px, 10.5vw, 152px)',
+  lineHeight: 0.9,
+  marginTop: '-0.12em',
+  marginLeft: '0.5em',
+  letterSpacing: '-0.01em',
+  color: tokens.ink,
+});
+
+export const HeroLogoInitial = styled('span')({
+  fontFamily: FONT_SCRIPT,
+  fontSize: '1.15em',
+  marginRight: '-0.08em',
+});
+
+export const HeroTagline = styled('div')({
+  fontFamily: FONT_BODY,
+  fontSize: 'clamp(15px, 1.4vw, 19px)',
+  fontWeight: 500,
+  color: tokens.roseDeep,
+  opacity: 0.8,
+  marginTop: 18,
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
+});
+
+export const HeroTaglineStar = styled('span')({
+  fontSize: '0.95em',
+});
+
+export const HeroHandles = styled('div')({
+  display: 'flex',
+  gap: 10,
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  fontFamily: FONT_BODY,
+  fontSize: 15,
+  fontWeight: 700,
+  color: tokens.gold,
+  margin: '22px 0 24px',
 });
 
 export const HeroCta = styled('div')({
   display: 'flex',
   gap: 12,
   flexWrap: 'wrap',
+  justifyContent: 'center',
 });
 
 export const HeroCtaPrimary = ButtonPrimary;
 export const HeroCtaGhost = ButtonGhost;
 
-export const HeroPortraitWrap = styled('div')({
-  position: 'relative',
-  height: 400,
-  borderRadius: 20,
-  overflow: 'hidden',
-  boxShadow: '0 30px 60px rgba(18,59,55,0.22)',
-  '@media (max-width: 900px)': { height: 320 },
+export const HeroCutout = styled(Image)({
+  position: 'absolute',
+  right: 0,
+  bottom: 0,
+  height: '94%',
+  width: 'auto',
+  maxWidth: '58%',
+  objectFit: 'contain',
+  objectPosition: 'right bottom',
+  '@media (max-width: 900px)': { position: 'relative', height: 'auto', width: '100%', maxWidth: 420, alignSelf: 'flex-end', marginTop: 8 },
 });
 
-/* ───────────────────────── stats bar ───────────────────────── */
+/* ───────────────────────── niche page ───────────────────────── */
 
-export const StatsBar = styled('div')({
+export const NicheHero = styled('section')({
+  background: tokens.gradientDark,
+  textAlign: 'center',
+  padding: '24px 0 8px',
+});
+
+export const NicheHeroTitle = styled('h1')({
+  fontFamily: FONT_HEADING,
+  fontWeight: 500,
+  fontSize: 'clamp(40px, 6vw, 72px)',
+  letterSpacing: '.04em',
+  textTransform: 'uppercase',
+  lineHeight: 1.05,
+  color: tokens.cream,
+  margin: '0 0 14px',
+});
+
+export const NicheHeroDesc = styled('p')({
+  fontFamily: FONT_BODY,
+  fontSize: 17,
+  lineHeight: 1.6,
+  color: tokens.roseMid,
+  margin: '0 auto 32px',
+  maxWidth: 520,
+});
+
+export const NicheTabs = styled('nav')({
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  gap: 8,
+});
+
+export const NicheTab = styled(Link, { shouldForwardProp: (p) => p !== '$active' })<{ $active: boolean }>(({ $active }) => ({
+  fontFamily: FONT_BODY,
+  fontSize: 13.5,
+  fontWeight: 600,
+  padding: '7px 14px',
+  borderRadius: 999,
+  textDecoration: 'none',
+  border: `1px solid ${$active ? tokens.rose : 'rgba(251,237,238,0.25)'}`,
+  background: $active ? tokens.rose : 'transparent',
+  color: $active ? tokens.ink : tokens.cream,
+  transition: 'background .2s, color .2s',
+  '&:hover': { background: $active ? tokens.rose : 'rgba(251,237,238,0.12)' },
+}));
+
+export const NicheEmpty = styled('p')({
+  fontFamily: FONT_HEADING,
+  fontStyle: 'italic',
+  fontSize: 'clamp(22px, 3vw, 30px)',
+  color: tokens.roseDeep,
+  textAlign: 'center',
+  margin: '24px 0',
+});
+
+export const NicheCtaRow = styled('div')({
+  display: 'flex',
+  justifyContent: 'center',
+  marginTop: 48,
+});
+
+/* ───────────────────────── stats ───────────────────────── */
+
+export const StatsSection = styled('section')({
+  background: tokens.cream,
+  textAlign: 'center',
+  scrollMarginTop: 70,
+});
+
+export const StatsEyebrow = styled(BaseEyebrow)({
+  color: tokens.gold,
+  textAlign: 'center',
+});
+
+export const StatsTitle = styled(BaseSectionTitle)({
+  textAlign: 'center',
+  marginBottom: 44,
+});
+
+export const StatsGrid = styled('div')({
   display: 'grid',
   gridTemplateColumns: 'repeat(4, 1fr)',
-  background: tokens.creamLight,
-  borderTop: `1px solid ${tokens.borderLight}`,
-  marginTop: 'auto',
-  flexShrink: 0,
-  '@media (max-width: 600px)': { gridTemplateColumns: 'repeat(2, 1fr)' },
+  gap: 20,
+  '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 },
 });
 
 export const StatItem = styled('div')({
-  textAlign: 'center',
-  padding: '28px 16px',
+  background: tokens.creamLight,
+  border: `1px solid ${tokens.borderLight}`,
+  borderRadius: 18,
+  padding: '34px 16px 30px',
+  boxShadow: '0 14px 30px rgba(18,59,55,0.06)',
+  '@media (max-width: 600px)': { padding: '26px 10px 22px' },
 });
 
 export const StatNum = styled('div')({
   fontFamily: FONT_HEADING,
   fontWeight: 900,
-  fontSize: 30,
-  color: tokens.gold,
+  fontSize: 'clamp(36px, 4.4vw, 54px)',
+  color: tokens.roseDeep,
   lineHeight: 1,
 });
 
 export const StatLabel = styled('div')({
   fontFamily: FONT_BODY,
-  fontSize: 11.5,
+  fontSize: 14,
   fontWeight: 600,
   color: tokens.warmBrownMid,
+  marginTop: 10,
+});
+
+/* ───────────────────────── viral videos ───────────────────────── */
+
+export const ViralMonth = styled('div')({
+  marginTop: 28,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: 24,
+  flexWrap: 'wrap',
+  textAlign: 'left',
+  background: tokens.gradientDark,
+  color: tokens.cream,
+  borderRadius: 22,
+  padding: '30px 36px',
+  boxShadow: '0 20px 44px rgba(18,59,55,0.2)',
+  '@media (max-width: 600px)': { padding: '26px 22px' },
+});
+
+export const ViralMonthNum = styled('div')({
+  fontFamily: FONT_HEADING,
+  fontWeight: 900,
+  fontSize: 'clamp(44px, 6vw, 72px)',
+  lineHeight: 1,
+  color: tokens.rose,
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: 12,
+});
+
+export const ViralGrowth = styled('span')({
+  fontFamily: FONT_BODY,
+  fontSize: 14,
+  fontWeight: 700,
+  color: tokens.ink,
+  background: tokens.goldLight,
+  borderRadius: 999,
+  padding: '4px 10px',
   marginTop: 6,
+});
+
+export const ViralMonthLabel = styled('div')({
+  fontFamily: FONT_BODY,
+  fontSize: 15,
+  fontWeight: 600,
+  marginTop: 8,
+  color: tokens.roseMid,
+});
+
+export const ViralMonthSide = styled('div')({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 10,
+  fontFamily: FONT_BODY,
+  fontSize: 15,
+  color: tokens.cream,
+  '& strong': { fontFamily: FONT_HEADING, fontSize: 24, fontWeight: 900, color: tokens.rose, marginRight: 6 },
+});
+
+export const ViralHeader = styled('div')({
+  marginTop: 64,
+  marginBottom: 28,
+  '& > *': { textAlign: 'center' },
+});
+
+export const ViralTitle = styled('h3')({
+  fontFamily: FONT_HEADING,
+  fontWeight: 500,
+  fontStyle: 'italic',
+  fontSize: 'clamp(30px, 4vw, 44px)',
+  color: tokens.roseDeep,
+  margin: 0,
+});
+
+export const ViralGrid = styled('div')({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, 1fr)',
+  gap: 22,
+  maxWidth: 900,
+  margin: '0 auto',
+  textAlign: 'left',
+  '@media (max-width: 1000px)': {
+    display: 'flex',
+    overflowX: 'auto',
+    scrollSnapType: 'x mandatory',
+    margin: '0 -22px',
+    padding: '4px 22px 18px',
+    '& > *': { flex: '0 0 230px', scrollSnapAlign: 'start' },
+  },
+});
+
+export const ViralCard = styled('article')({
+  background: '#fff',
+  border: `1px solid ${tokens.borderLight}`,
+  borderRadius: 18,
+  overflow: 'hidden',
+  boxShadow: '0 14px 30px rgba(18,59,55,0.08)',
+  display: 'flex',
+  flexDirection: 'column',
+});
+
+export const ViralThumb = styled('div')({
+  position: 'relative',
+  aspectRatio: '4 / 5',
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+    background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(12,41,38,0.85) 100%)',
+  },
+});
+
+export const ViralPlatform = styled('span')({
+  position: 'absolute',
+  top: 10,
+  left: 10,
+  zIndex: 1,
+  fontFamily: FONT_BODY,
+  fontSize: 11,
+  fontWeight: 700,
+  letterSpacing: '.04em',
+  color: tokens.ink,
+  background: 'rgba(255,255,255,0.9)',
+  borderRadius: 999,
+  padding: '4px 10px',
+});
+
+export const ViralViews = styled('div')({
+  position: 'absolute',
+  left: 14,
+  bottom: 12,
+  zIndex: 1,
+  color: '#fff',
+  fontFamily: FONT_BODY,
+  '& strong': { display: 'block', fontFamily: FONT_HEADING, fontWeight: 900, fontSize: 34, lineHeight: 1 },
+  '& span': { fontSize: 12, fontWeight: 600, opacity: 0.9 },
+});
+
+export const ViralBody = styled('div')({
+  padding: '14px 14px 16px',
+});
+
+export const ViralCaption = styled('p')({
+  fontFamily: FONT_HEADING,
+  fontStyle: 'italic',
+  fontSize: 14.5,
+  lineHeight: 1.35,
+  color: tokens.ink,
+  margin: '0 0 12px',
+});
+
+export const ViralMetrics = styled('ul')({
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 5,
+  fontFamily: FONT_BODY,
+  fontSize: 13,
+  color: tokens.warmBrownMid,
+  '& strong': { color: tokens.roseDeep, fontWeight: 800 },
 });
 
 /* ───────────────────────── about ───────────────────────── */
@@ -210,30 +499,160 @@ export const AboutSection = styled('section')({
   scrollMarginTop: 70,
 });
 
-export const AboutGrid = styled('div')({
-  display: 'grid',
-  gridTemplateColumns: '0.8fr 1.2fr',
-  gap: 48,
-  alignItems: 'center',
-  '@media (max-width: 900px)': { gridTemplateColumns: '1fr', gap: 28 },
+export const AboutTitle = styled('h2')({
+  fontFamily: FONT_HEADING,
+  fontWeight: 500,
+  fontStyle: 'italic',
+  fontSize: 'clamp(40px, 5.5vw, 64px)',
+  lineHeight: 1.05,
+  color: tokens.roseDeep,
+  textAlign: 'center',
+  margin: '0 0 36px',
 });
+
+export const AboutBoard = styled('div')({
+  display: 'grid',
+  gridTemplateColumns: '1fr minmax(240px, 340px) 1fr',
+  gap: 36,
+  alignItems: 'center',
+  '@media (max-width: 900px)': {
+    gridTemplateColumns: '1fr 1fr',
+    gap: 24,
+    '& > :nth-of-type(2)': { gridColumn: '1 / -1', gridRow: 1, justifySelf: 'center', width: 'min(300px, 80%)' },
+  },
+  '@media (max-width: 520px)': { gridTemplateColumns: '1fr' },
+});
+
+export const AboutNotes = styled('div', { shouldForwardProp: (p) => p !== '$side' })<{ $side: 'left' | 'right' }>(({ $side }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 44,
+  textAlign: $side === 'left' ? 'right' : 'left',
+  '@media (max-width: 900px)': { gap: 28, textAlign: 'center' },
+}));
+
+export const AboutNote = styled('div', { shouldForwardProp: (p) => p !== '$side' })<{ $side: 'left' | 'right' }>(({ $side }) => ({
+  position: 'relative',
+  maxWidth: 260,
+  marginLeft: $side === 'left' ? 'auto' : 0,
+  '&:nth-of-type(2)': { [$side === 'left' ? 'marginRight' : 'marginLeft']: 28 },
+  '@media (max-width: 900px)': { margin: '0 auto !important' },
+}));
+
+export const AboutNoteText = styled('p')({
+  fontFamily: FONT_BODY,
+  fontSize: 15,
+  lineHeight: 1.5,
+  color: tokens.warmBrown,
+  margin: 0,
+  '& strong': { fontWeight: 800, color: tokens.ink },
+});
+
+export const AboutStar = styled('span', { shouldForwardProp: (p) => p !== '$side' })<{ $side: 'left' | 'right' }>(({ $side }) => ({
+  position: 'absolute',
+  top: -22,
+  [$side === 'left' ? 'right' : 'left']: -6,
+  fontSize: 18,
+  color: tokens.rose,
+  '@media (max-width: 900px)': { display: 'none' },
+}));
+
+export const AboutArrow = styled('svg', { shouldForwardProp: (p) => p !== '$side' })<{ $side: 'left' | 'right' }>(({ $side }) => ({
+  position: 'absolute',
+  top: '50%',
+  width: 46,
+  height: 22,
+  color: tokens.rose,
+  ...($side === 'left'
+    ? { right: -54, transform: 'translateY(-50%)' }
+    : { left: -54, transform: 'translateY(-50%) scaleX(-1)' }),
+  '@media (max-width: 900px)': { display: 'none' },
+}));
 
 export const AboutPhotoWrap = styled('div')({
   position: 'relative',
-  height: 320,
-  borderRadius: 18,
-  overflow: 'hidden',
-  boxShadow: '0 20px 44px rgba(18,59,55,0.16)',
+  height: 480,
+  '@media (max-width: 900px)': { height: 420 },
 });
 
-export const AboutBody = styled('div')({
-  fontFamily: FONT_BODY,
-  fontSize: 15.5,
-  lineHeight: 1.75,
-  color: tokens.warmBrown,
+export const AboutArch = styled('div')({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  bottom: 0,
+  height: '78%',
+  borderRadius: '999px 999px 22px 22px',
+  boxShadow: '0 24px 50px rgba(18,59,55,0.18)',
+});
+
+export const AboutCutout = styled(Image)({
+  objectFit: 'contain',
+  objectPosition: 'center bottom',
+  borderRadius: '0 0 22px 22px',
+});
+
+/* ───────────────────────── niches ───────────────────────── */
+
+export const NichesSection = styled('section')({
+  background: tokens.gradientDark,
+  padding: '8px 0 16px',
+  textAlign: 'center',
+  scrollMarginTop: 70,
+});
+
+export const NichesEyebrow = styled(BaseEyebrow)({
+  color: tokens.rose,
+  textAlign: 'center',
+});
+
+export const NichesTitle = styled('h2')({
+  fontFamily: FONT_HEADING,
+  fontWeight: 500,
+  fontSize: 'clamp(40px, 5.5vw, 64px)',
+  letterSpacing: '.06em',
+  textTransform: 'uppercase',
+  color: tokens.cream,
+  margin: '0 0 40px',
+});
+
+export const NichesFolders = styled('div')({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, 1fr)',
+  gap: '30px 18px',
+  maxWidth: 960,
+  margin: '0 auto',
+  '@media (max-width: 900px)': { gridTemplateColumns: 'repeat(2, 1fr)', gap: '28px 14px' },
+});
+
+export const NicheFolder = styled(Link)({
+  position: 'relative',
   display: 'flex',
-  flexDirection: 'column',
-  gap: 14,
+  alignItems: 'center',
+  justifyContent: 'center',
+  minHeight: 108,
+  padding: '30px 14px 24px',
+  textDecoration: 'none',
+  textAlign: 'center',
+  transition: 'transform .25s ease, box-shadow .25s ease',
+  '&:hover, &:focus-visible': { transform: 'translateY(-6px) rotate(-1deg)', boxShadow: '0 16px 28px rgba(0,0,0,0.28)' },
+  background: `linear-gradient(180deg, ${tokens.roseMid}, ${tokens.cream})`,
+  borderRadius: '0 12px 12px 12px',
+  fontFamily: FONT_BODY,
+  fontSize: 19,
+  fontWeight: 600,
+  color: tokens.ink,
+  boxShadow: '0 8px 18px rgba(0,0,0,0.18)',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: -14,
+    left: 0,
+    width: '45%',
+    height: 16,
+    background: tokens.rose,
+    borderRadius: '10px 14px 0 0',
+  },
+  '@media (max-width: 520px)': { fontSize: 16, minHeight: 92 },
 });
 
 /* ───────────────────────── process ───────────────────────── */
@@ -944,7 +1363,7 @@ export const PlaceholderLabel = styled('span')({
 /* ───────────────────────── brand collaborations ───────────────────────── */
 
 export const BrandsSection = styled('section')({
-  background: tokens.gradientDark,
+  background: tokens.creamLight,
   padding: '52px 0',
   scrollMarginTop: 70,
 });
@@ -955,7 +1374,7 @@ export const BrandsTitle = styled('h2')({
   fontSize: 'clamp(30px, 3.5vw, 44px)',
   lineHeight: 1,
   letterSpacing: '-0.01em',
-  color: '#fff',
+  color: tokens.ink,
   margin: '0 0 24px',
 });
 
@@ -969,7 +1388,8 @@ export const BrandLogoSlot = styled('div')({
   width: 148,
   height: 64,
   borderRadius: 10,
-  background: 'rgba(18,59,55,0.35)',
+  background: '#fff',
+  border: `1px solid ${tokens.borderLight}`,
   padding: 12,
   display: 'flex',
   alignItems: 'center',

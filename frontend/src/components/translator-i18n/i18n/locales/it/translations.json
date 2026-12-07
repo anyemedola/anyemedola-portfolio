@@ -547,30 +547,102 @@
       "back": "Portfolio"
     },
     "hero": {
-      "eyebrow": "Content Creator",
+      "firstName": "Any",
+      "lastName": "Medola",
+      "tagline": [
+        "ugc creator",
+        "influencer"
+      ],
       "handle": "@anyemedola",
       "handle2": "+ @anyinsicily",
-      "desc": "Sono Any Medola, content creator UGC con uno sguardo editoriale. Lavoro con brand che vogliono costruire una presenza digitale autentica — senza perdere la cura estetica.",
-      "desc2": "Ogni progetto è pensato come una piccola editoriale: dalla luce naturale al ritmo del montaggio, tutto è scelto per sembrare vicino, ma mai trascurato.",
       "ctaWork": "Vedi il Lavoro",
       "ctaContact": "Contattami"
     },
     "stats": {
-      "stat1Num": "4.8K",
+      "eyebrow": "Portata",
+      "title": "I numeri non mentono",
+      "stat1Num": "5K",
       "stat1Label": "Follower @anyemedola",
       "stat2Num": "2.1K",
       "stat2Label": "Follower @anyinsicily",
       "stat3Num": "4M+",
       "stat3Label": "Visualizzazioni, top video",
-      "stat4Num": "600K",
-      "stat4Label": "Copertura mensile, combinata"
+      "stat4Num": "850K",
+      "stat4Label": "Copertura mensile, combinata",
+      "viral": {
+        "eyebrow": "Virali",
+        "title": "Video diventati virali",
+        "monthLabel": "visualizzazioni negli ultimi 30 giorni",
+        "monthViewers": "persone raggiunte",
+        "monthReels": "views solo sui reel",
+        "views": "visualizzazioni",
+        "metrics": {
+          "likes": "mi piace",
+          "saves": "salvataggi",
+          "shares": "condivisioni",
+          "reach": "account raggiunti",
+          "viewers": "spettatori",
+          "follows": "nuovi follower",
+          "fullWatch": "guardato fino alla fine"
+        }
+      }
     },
     "about": {
-      "title": "Chi sono",
-      "p1": "Non ho iniziato a creare quando sono arrivata in Sicilia — ho solo portato la creatività con me.",
-      "p2": "Prima dell’isola, ero modella in Brasile, dando voce alle storie di piccole attività che si affidavano alla mia comunicazione. Dopo il trasferimento, ho rivolto la videocamera alla vita quotidiana: unboxing di makeup, recensioni di libri e i capitoli del perché ho scelto di vivere su un’isola.",
-      "p3": "La mia creatività è brasiliana, la mia comunicazione è istintiva e la mia curiosità è multilingue. Parlo cinque lingue, sto imparando una sesta e filmo in quelle che sembrano giuste per il momento.",
-      "p4": "Ho perseguito storie non perché siano belle, ma perché siano vere — e perché so come trasformarle in qualcosa che le persone vogliono guardare."
+      "title": "Piacere, Any!",
+      "notesLeft": [
+        "**Appassionata** di viaggi, libri e bellezza.",
+        "**Vivo a Ragusa**, Sicilia — Italia.",
+        "Credo che i **migliori contenuti** raccontino storie, non vendano soltanto."
+      ],
+      "notesRight": [
+        "**Specializzata** nel creare **contenuti** con un’estetica editoriale e autentica.",
+        "Parlo **cinque lingue** e giro in quella più adatta al tuo brand.",
+        "Il mio **obiettivo** è creare campagne che generano **connessione reale** tra brand e persone."
+      ]
+    },
+    "niches": {
+      "eyebrow": "Cosa creo",
+      "title": "Nicchie",
+      "items": {
+        "lifestyle": {
+          "label": "lifestyle",
+          "desc": "Routine, unboxing e vita quotidiana."
+        },
+        "beauty-fashion": {
+          "label": "bellezza & moda",
+          "desc": "Makeup, capelli, skincare e look."
+        },
+        "travel": {
+          "label": "viaggi & esperienze",
+          "desc": "Gite, itinerari ed esperienze in giro per il mondo."
+        },
+        "food-drinks": {
+          "label": "cibo & drink",
+          "desc": "Ricette e recensioni di ristoranti."
+        },
+        "tech": {
+          "label": "tech & app",
+          "desc": "Recensioni e tutorial di app e tecnologia."
+        },
+        "education": {
+          "label": "educazione",
+          "desc": "Lingue, apprendimento e contenuti educativi."
+        },
+        "finance": {
+          "label": "finanza",
+          "desc": "Soldi, cambio e vita finanziaria."
+        },
+        "talking-heads": {
+          "label": "talking heads",
+          "desc": "Video parlando direttamente in camera."
+        }
+      },
+      "page": {
+        "back": "Content Creator",
+        "eyebrow": "Nicchia",
+        "empty": "Video in arrivo ✦",
+        "cta": "Voglio questo contenuto"
+      }
     },
     "process": {
       "eyebrow": "How I Work",

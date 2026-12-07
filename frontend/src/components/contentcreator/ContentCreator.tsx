@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import LemonCursor from '@/components/ui/cursor/lemonCursor';
 import LangToggle from '@/components/ui/langtoggle/LangToggle';
 import Footer from '@/components/layout/Footer/Footer';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { useAutoplayVideo } from '@/hooks/useAutoplayVideo';
+import VideoGallery from './videogallery/VideoGallery';
+import { NICHES, VIDEO_SOURCES } from './niches';
+import { VIRAL_VIDEOS, LAST_30_DAYS, type ViralMetric } from './viral';
 import * as S from './styles';
 
 interface CarouselPost { pin: string; desc: string; overlay?: string; }
@@ -15,12 +17,17 @@ interface PackageItem { name: string; tagline: string; price: string; features: 
 interface ProcessStep { number: string; title: string; desc: string; }
 interface ScriptItem { tag: string; title: string; quote: string; list: string[]; conclusion: string; format: string; tags: string; }
 interface ScriptsChip { title: string; desc: string; }
+interface ViralCopy {
+  eyebrow: string; title: string; monthLabel: string; monthViewers: string; monthReels: string; views: string;
+  metrics: Record<ViralMetric, string>;
+}
 interface D {
   nav: { back: string };
-  hero: { eyebrow: string; handle: string; handle2: string; desc: string; desc2: string; ctaWork: string; ctaContact: string };
+  hero: { firstName: string; lastName: string; tagline: string[]; handle: string; handle2: string; ctaWork: string; ctaContact: string };
   mediaKitLabel: string;
-  stats: { stat1Num: string; stat1Label: string; stat2Num: string; stat2Label: string; stat3Num: string; stat3Label: string; stat4Num: string; stat4Label: string };
-  about: { title: string; p1: string; p2: string; p3: string; p4: string };
+  stats: { eyebrow: string; title: string; viral: ViralCopy; stat1Num: string; stat1Label: string; stat2Num: string; stat2Label: string; stat3Num: string; stat3Label: string; stat4Num: string; stat4Label: string };
+  about: { title: string; notesLeft: string[]; notesRight: string[] };
+  niches: { eyebrow: string; title: string; items: Record<string, { label: string; desc: string }> };
   process: { eyebrow: string; titleStart: string; titleItalic: string; titleEnd: string; lead: string; steps: ProcessStep[] };
   scripts: { eyebrow: string; titleStart: string; titleItalic: string; lead: string; items: ScriptItem[]; blog: { tag: string; title: string; desc: string; cta: string; chips: ScriptsChip[] } };
   carousel: { eyebrow: string; title: string; posts: CarouselPost[] };
@@ -39,7 +46,20 @@ const brandLogos = [
   { src: '/medo-logo.jpg', alt: 'MeDo', width: 900, height: 900 },
   { src: '/lovable-logo.png', alt: 'Lovable', width: 901, height: 401 },
   { src: '/eromify-logo.png', alt: 'Eromify', width: 3543, height: 820 },
+  { src: '/pingo-logo.png', alt: 'Pingo', width: 355, height: 141 },
+  { src: '/studley-logo.png', alt: 'Studley', width: 394, height: 128 },
+  { src: '/educato-logo.png', alt: 'Educato', width: 400, height: 179 },
+  { src: '/brand-p-dark.png', alt: 'Brand logo', width: 240, height: 240 },
+  { src: '/brand-jar.png', alt: 'Brand logo', width: 240, height: 240 },
+  { src: '/brand-oo.png', alt: 'Brand logo', width: 288, height: 288 },
+  { src: '/brand-penguin.png', alt: 'Brand logo', width: 400, height: 400 },
+  { src: '/brand-p-green.png', alt: 'Brand logo', width: 400, height: 400 },
 ];
+
+// Carousel + Watch sections are hidden for now; flip to true to bring them back.
+const SHOW_MEDIA_SECTIONS = false;
+// Services & Packages is hidden for now; flip to true to bring it back.
+const SHOW_PACKAGES = false;
 
 const MEDIA_KIT_URL = 'https://1drv.ms/f/c/154c7857f0d1eeff/IgDJTT3LbGTeQbkx1PyUOyS1AWG9s3u-7MQZmEig2hf4UBE?e=Dp1mxQ';
 
@@ -58,11 +78,6 @@ const carouselImages = [
   ['/ragusa-1.png', '/ragusa-2.png', '/ragusa-3.png', '/ragusa-4.png', '/ragusa-5.png', '/ragusa-6.png', '/ragusa-7.png', '/ragusa-8.png', '/ragusa-9.png'],
 ];
 
-const videoSources = [
-  '/ibla_passeio.mp4', '/kiko.mp4', '/receita.mp4', '/portuguese.mp4',
-  '/airlearn.mp4', '/a_sciarria.mp4', '/birthday_unboxing.mp4', '/hair_routine.mp4',
-];
-
 const processIcons = [
   <svg key="chat" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 12c0 4.5-4 8-9 8-1.4 0-2.7-.25-3.9-.7L3 21l1.4-4.2A8.3 8.3 0 0 1 3 12c0-4.5 4-8 9-8s9 3.5 9 8z" /></svg>,
   <svg key="clipboard" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a1 1 0 0 1 1-1z" /><path d="M9 12h6M9 16h6" /></svg>,
@@ -79,6 +94,23 @@ const scriptIcons = [
 const bookIcon = (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2z" /><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z" /></svg>
 );
+
+function renderBold(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
+function AboutNote({ text, side, index }: { text: string; side: 'left' | 'right'; index: number }) {
+  return (
+    <S.AboutNote $side={side}>
+      {index !== 1 && <S.AboutStar aria-hidden="true" $side={side}>✦</S.AboutStar>}
+      <S.AboutNoteText>{renderBold(text)}</S.AboutNoteText>
+      <S.AboutArrow aria-hidden="true" $side={side} viewBox="0 0 60 28" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 22c14 0 30-4 46-16" />
+        <path d="M42 5l8 1-2 8" />
+      </S.AboutArrow>
+    </S.AboutNote>
+  );
+}
 
 function CardIcons() {
   return (
@@ -133,44 +165,6 @@ function CarouselPostCard({ post, images, dotColor }: { post: CarouselPost; imag
   );
 }
 
-function VideoCard({ src, title, meta, onOpen }: { src: string; title: string; meta: string; onOpen: () => void }) {
-  const ref = useAutoplayVideo<HTMLDivElement>();
-
-  if (!src) {
-    return (
-      <S.VideoFigure className="reveal">
-        <S.VideoThumbWrap>
-          <S.Placeholder>
-            <S.PlaceholderLabel>{title}</S.PlaceholderLabel>
-          </S.Placeholder>
-        </S.VideoThumbWrap>
-        <S.VideoCaption>{title}</S.VideoCaption>
-        <S.VideoMeta>{meta}</S.VideoMeta>
-      </S.VideoFigure>
-    );
-  }
-
-  return (
-    <S.VideoFigure className="reveal">
-      <S.VideoThumbWrap
-        ref={ref}
-        role="button"
-        tabIndex={0}
-        aria-label={`Play ${title} with sound`}
-        onClick={onOpen}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}
-      >
-        <S.VideoEl src={src} muted loop playsInline preload="metadata" aria-hidden="true" />
-        <S.PlayButtonWrap aria-hidden="true">
-          <S.PlayButton>🔇</S.PlayButton>
-        </S.PlayButtonWrap>
-      </S.VideoThumbWrap>
-      <S.VideoCaption>{title}</S.VideoCaption>
-      <S.VideoMeta>{meta}</S.VideoMeta>
-    </S.VideoFigure>
-  );
-}
-
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 }
@@ -181,7 +175,6 @@ export default function ContentCreator() {
                  i18n.getResourceBundle('en', 'translations'))?.contentCreator) as D;
   const ref = useScrollReveal();
   const blogUrl = BLOG_URLS[i18n.language];
-  const [activeVideo, setActiveVideo] = useState<number | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -192,18 +185,6 @@ export default function ContentCreator() {
     const body = `${message}\n\n— ${name} (${email})`;
     window.location.href = `mailto:contact@anyemedola.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
-
-  useEffect(() => {
-    if (activeVideo === null) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setActiveVideo(null); };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeVideo]);
 
   if (!d) return null;
 
@@ -221,104 +202,165 @@ export default function ContentCreator() {
         {/* HERO */}
         <S.HeroHeader aria-labelledby="cc-hero-heading">
           <S.HeroInner>
-            <S.HeroGrid>
-              <div>
-                <S.HeroEyebrow className="reveal">{d.hero.eyebrow}</S.HeroEyebrow>
-                <S.HeroHandle className="reveal" id="cc-hero-heading">{d.hero.handle}</S.HeroHandle>
-                <S.HeroHandle2 className="reveal">{d.hero.handle2}</S.HeroHandle2>
-                <S.HeroBody className="reveal">
-                  <p>{d.hero.desc}</p>
-                  <p>{d.hero.desc2}</p>
-                </S.HeroBody>
-                <S.HeroCta className="reveal">
-                  <S.HeroCtaPrimary type="button" onClick={() => scrollToId('cc-work')}>{d.hero.ctaWork}</S.HeroCtaPrimary>
+            <S.HeroCard className="reveal">
+              <S.HeroRibbon aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none">
+                <path d="M-60 560C140 470 300 300 470 170S760 20 1060 60" />
+                <path d="M-60 330C80 380 180 520 330 560s300-60 420-220 160-300 320-330" />
+                <path d="M520 640C600 470 700 380 820 360s200 40 260 120" />
+              </S.HeroRibbon>
+
+              <S.HeroBrand>
+                <S.HeroLogo id="cc-hero-heading" aria-label={`${d.hero.firstName} ${d.hero.lastName}`}>
+                  <S.HeroLogoFirst aria-hidden="true">{d.hero.firstName}</S.HeroLogoFirst>
+                  <S.HeroLogoLast aria-hidden="true">
+                    <S.HeroLogoInitial>{d.hero.lastName.charAt(0)}</S.HeroLogoInitial>{d.hero.lastName.slice(1)}
+                  </S.HeroLogoLast>
+                </S.HeroLogo>
+                <S.HeroTagline>
+                  {d.hero.tagline[0]} <S.HeroTaglineStar aria-hidden="true">✦</S.HeroTaglineStar> {d.hero.tagline[1]}
+                </S.HeroTagline>
+                <S.HeroHandles>
+                  <span>{d.hero.handle}</span>
+                  <span>{d.hero.handle2}</span>
+                </S.HeroHandles>
+                <S.HeroCta>
+                  <S.HeroCtaPrimary type="button" onClick={() => scrollToId(SHOW_MEDIA_SECTIONS ? 'cc-work' : 'cc-brands')}>{d.hero.ctaWork}</S.HeroCtaPrimary>
                   <S.HeroCtaGhost type="button" onClick={() => scrollToId('creator-form')}>{d.hero.ctaContact}</S.HeroCtaGhost>
                 </S.HeroCta>
-              </div>
+              </S.HeroBrand>
 
-              <S.HeroPortraitWrap aria-hidden="true" className="reveal">
-                <S.CoverImage src="/any-selfie.jpg" alt="" fill sizes="(max-width: 900px) 90vw, 40vw" style={{ objectPosition: '48% 25%' }} />
-              </S.HeroPortraitWrap>
-            </S.HeroGrid>
+              <S.HeroCutout src="/any-hero-cutout.png" alt="Any Medola" width={1000} height={1195} priority sizes="(max-width: 900px) 100vw, 55vw" />
+            </S.HeroCard>
           </S.HeroInner>
-
-          <S.StatsBar>
-            <S.StatItem><S.StatNum>{d.stats.stat1Num}</S.StatNum><S.StatLabel>{d.stats.stat1Label}</S.StatLabel></S.StatItem>
-            <S.StatItem><S.StatNum>{d.stats.stat2Num}</S.StatNum><S.StatLabel>{d.stats.stat2Label}</S.StatLabel></S.StatItem>
-            <S.StatItem><S.StatNum>{d.stats.stat3Num}</S.StatNum><S.StatLabel>{d.stats.stat3Label}</S.StatLabel></S.StatItem>
-            <S.StatItem><S.StatNum>{d.stats.stat4Num}</S.StatNum><S.StatLabel>{d.stats.stat4Label}</S.StatLabel></S.StatItem>
-          </S.StatsBar>
         </S.HeroHeader>
 
         {/* ABOUT */}
         <S.AboutSection id="cc-about" aria-labelledby="cc-about-heading">
           <S.Inner style={{ padding: '64px 40px' }}>
-            <S.AboutGrid>
-              <S.AboutPhotoWrap className="reveal">
-                <S.CoverImage src="/ragusa-night.jpg" alt="Any Medola em Ragusa Ibla, à noite" fill sizes="(max-width: 900px) 90vw, 35vw" />
+            <S.AboutTitle className="reveal" id="cc-about-heading">{d.about.title}</S.AboutTitle>
+            <S.AboutBoard className="reveal">
+              <S.AboutNotes $side="left">
+                {d.about.notesLeft.map((note, i) => <AboutNote key={i} text={note} side="left" index={i} />)}
+              </S.AboutNotes>
+              <S.AboutPhotoWrap>
+                <S.AboutArch aria-hidden="true" />
+                <S.AboutCutout src="/any-cutout.png" alt="Any Medola" fill sizes="(max-width: 900px) 70vw, 30vw" />
               </S.AboutPhotoWrap>
-              <div>
-                <S.SectionTitle className="reveal" id="cc-about-heading" style={{ marginBottom: 18 }}>{d.about.title}</S.SectionTitle>
-                <S.AboutBody className="reveal">
-                  <p>{d.about.p1}</p>
-                  <p>{d.about.p2}</p>
-                  <p>{d.about.p3}</p>
-                  <p>{d.about.p4}</p>
-                </S.AboutBody>
-              </div>
-            </S.AboutGrid>
+              <S.AboutNotes $side="right">
+                {d.about.notesRight.map((note, i) => <AboutNote key={i} text={note} side="right" index={i} />)}
+              </S.AboutNotes>
+            </S.AboutBoard>
           </S.Inner>
         </S.AboutSection>
 
-        {/* SOCIAL POST CAROUSEL */}
-        <S.CarouselSection id="cc-work" aria-labelledby="carousel-heading">
+        {/* NICHES */}
+        <S.NichesSection id="cc-niches" aria-labelledby="cc-niches-heading">
           <S.Inner>
-            <S.SectionHeaderRow>
-              <div>
-                <S.Eyebrow className="reveal">{d.carousel.eyebrow}</S.Eyebrow>
-                <S.SectionTitle className="reveal" id="carousel-heading">{d.carousel.title}</S.SectionTitle>
-              </div>
-              <S.MediaKitLink className="reveal" href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">{d.mediaKitLabel}</S.MediaKitLink>
-            </S.SectionHeaderRow>
-            <S.CarouselRow className="reveal">
-              {d.carousel.posts.map((post, i) => (
-                <S.FanCard
-                  key={i}
-                  $offset={i !== 0}
-                  $rotate={carouselRotations[i]}
-                  $translateY={carouselOffsetY[i]}
-                  $z={10 + i * 10}
-                >
-                  <CarouselPostCard post={post} images={carouselImages[i]} dotColor={carouselDots[i]} />
-                </S.FanCard>
+            <S.NichesEyebrow className="reveal">{d.niches.eyebrow}</S.NichesEyebrow>
+            <S.NichesTitle className="reveal" id="cc-niches-heading">{d.niches.title}</S.NichesTitle>
+            <S.NichesFolders className="reveal">
+              {NICHES.map(({ slug }) => (
+                <S.NicheFolder key={slug} href={`/content-creator/${slug}`}>{d.niches.items[slug].label}</S.NicheFolder>
               ))}
-            </S.CarouselRow>
+            </S.NichesFolders>
           </S.Inner>
-        </S.CarouselSection>
+        </S.NichesSection>
 
-        {/* REELS */}
-        <S.VideosSection aria-labelledby="videos-heading">
+        {/* STATS */}
+        <S.StatsSection id="cc-stats" aria-labelledby="cc-stats-heading">
           <S.Inner>
-            <S.SectionHeaderRow>
+            <S.StatsEyebrow className="reveal">{d.stats.eyebrow}</S.StatsEyebrow>
+            <S.StatsTitle className="reveal" id="cc-stats-heading">{d.stats.title}</S.StatsTitle>
+            <S.StatsGrid className="reveal">
+              <S.StatItem><S.StatNum>{d.stats.stat1Num}</S.StatNum><S.StatLabel>{d.stats.stat1Label}</S.StatLabel></S.StatItem>
+              <S.StatItem><S.StatNum>{d.stats.stat2Num}</S.StatNum><S.StatLabel>{d.stats.stat2Label}</S.StatLabel></S.StatItem>
+              <S.StatItem><S.StatNum>{d.stats.stat3Num}</S.StatNum><S.StatLabel>{d.stats.stat3Label}</S.StatLabel></S.StatItem>
+              <S.StatItem><S.StatNum>{d.stats.stat4Num}</S.StatNum><S.StatLabel>{d.stats.stat4Label}</S.StatLabel></S.StatItem>
+            </S.StatsGrid>
+
+            <S.ViralMonth className="reveal">
               <div>
-                <S.Eyebrow className="reveal">{d.videos.eyebrow}</S.Eyebrow>
-                <S.SectionTitle className="reveal" id="videos-heading">{d.videos.title}</S.SectionTitle>
+                <S.ViralMonthNum>{LAST_30_DAYS.views}<S.ViralGrowth>{LAST_30_DAYS.growth}</S.ViralGrowth></S.ViralMonthNum>
+                <S.ViralMonthLabel>{d.stats.viral.monthLabel}</S.ViralMonthLabel>
               </div>
-              <S.MediaKitLink className="reveal" href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">{d.mediaKitLabel}</S.MediaKitLink>
-            </S.SectionHeaderRow>
-            <S.VideosGrid>
-              {d.videos.items.map((video, i) => (
-                <VideoCard
-                  key={i}
-                  src={videoSources[i]}
-                  title={video.title}
-                  meta={video.meta}
-                  onOpen={() => setActiveVideo(i)}
-                />
+              <S.ViralMonthSide>
+                <div><strong>{LAST_30_DAYS.viewers}</strong> {d.stats.viral.monthViewers}</div>
+                <div><strong>{LAST_30_DAYS.reels}</strong> {d.stats.viral.monthReels}</div>
+              </S.ViralMonthSide>
+            </S.ViralMonth>
+
+            <S.ViralHeader className="reveal">
+              <S.Eyebrow>{d.stats.viral.eyebrow}</S.Eyebrow>
+              <S.ViralTitle>{d.stats.viral.title}</S.ViralTitle>
+            </S.ViralHeader>
+            <S.ViralGrid className="reveal">
+              {VIRAL_VIDEOS.map((v) => (
+                <S.ViralCard key={v.id}>
+                  <S.ViralThumb>
+                    <S.CoverImage src={v.img} alt={v.caption} fill sizes="(max-width: 1000px) 240px, 220px" />
+                    <S.ViralPlatform>{v.platform}</S.ViralPlatform>
+                    <S.ViralViews>
+                      <strong>{v.views}</strong>
+                      <span>{d.stats.viral.views}</span>
+                    </S.ViralViews>
+                  </S.ViralThumb>
+                  <S.ViralBody>
+                    <S.ViralCaption>“{v.caption}”</S.ViralCaption>
+                    <S.ViralMetrics>
+                      {v.metrics.map(([key, value]) => (
+                        <li key={key}><strong>{value}</strong> {d.stats.viral.metrics[key]}</li>
+                      ))}
+                    </S.ViralMetrics>
+                  </S.ViralBody>
+                </S.ViralCard>
               ))}
-            </S.VideosGrid>
+            </S.ViralGrid>
           </S.Inner>
-        </S.VideosSection>
+        </S.StatsSection>
+
+        {SHOW_MEDIA_SECTIONS && (
+          <>
+          {/* SOCIAL POST CAROUSEL */}
+          <S.CarouselSection id="cc-work" aria-labelledby="carousel-heading">
+            <S.Inner>
+              <S.SectionHeaderRow>
+                <div>
+                  <S.Eyebrow className="reveal">{d.carousel.eyebrow}</S.Eyebrow>
+                  <S.SectionTitle className="reveal" id="carousel-heading">{d.carousel.title}</S.SectionTitle>
+                </div>
+                <S.MediaKitLink className="reveal" href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">{d.mediaKitLabel}</S.MediaKitLink>
+              </S.SectionHeaderRow>
+              <S.CarouselRow className="reveal">
+                {d.carousel.posts.map((post, i) => (
+                  <S.FanCard
+                    key={i}
+                    $offset={i !== 0}
+                    $rotate={carouselRotations[i]}
+                    $translateY={carouselOffsetY[i]}
+                    $z={10 + i * 10}
+                  >
+                    <CarouselPostCard post={post} images={carouselImages[i]} dotColor={carouselDots[i]} />
+                  </S.FanCard>
+                ))}
+              </S.CarouselRow>
+            </S.Inner>
+          </S.CarouselSection>
+
+          {/* REELS */}
+          <S.VideosSection aria-labelledby="videos-heading">
+            <S.Inner>
+              <S.SectionHeaderRow>
+                <div>
+                  <S.Eyebrow className="reveal">{d.videos.eyebrow}</S.Eyebrow>
+                  <S.SectionTitle className="reveal" id="videos-heading">{d.videos.title}</S.SectionTitle>
+                </div>
+                <S.MediaKitLink className="reveal" href={MEDIA_KIT_URL} target="_blank" rel="noopener noreferrer">{d.mediaKitLabel}</S.MediaKitLink>
+              </S.SectionHeaderRow>
+              <VideoGallery videos={d.videos.items.map((video, i) => ({ ...video, src: VIDEO_SOURCES[i] }))} />
+            </S.Inner>
+          </S.VideosSection>
+          </>
+        )}
 
         {/* PROCESS */}
         <S.ProcessSection id="cc-process" aria-labelledby="process-heading">
@@ -417,45 +459,49 @@ export default function ContentCreator() {
           </S.Inner>
         </S.BrandsSection>
 
-        {/* SERVICES & PACKAGES */}
-        <S.PackagesSection id="cc-packages" aria-labelledby="packages-heading">
-          <S.Inner>
-            <S.PackagesHeader>
-              <div>
-                <S.Eyebrow className="reveal">{d.packages.eyebrow}</S.Eyebrow>
-                <S.PackagesTitle className="reveal" id="packages-heading">
-                  {d.packages.titleStart} <S.PackagesTitleItalic>{d.packages.titleItalic}</S.PackagesTitleItalic>
-                </S.PackagesTitle>
-              </div>
-              <S.PackagesLead className="reveal">{d.packages.lead}</S.PackagesLead>
-            </S.PackagesHeader>
+        {SHOW_PACKAGES && (
+          <>
+            {/* SERVICES & PACKAGES */}
+            <S.PackagesSection id="cc-packages" aria-labelledby="packages-heading">
+              <S.Inner>
+                <S.PackagesHeader>
+                  <div>
+                    <S.Eyebrow className="reveal">{d.packages.eyebrow}</S.Eyebrow>
+                    <S.PackagesTitle className="reveal" id="packages-heading">
+                      {d.packages.titleStart} <S.PackagesTitleItalic>{d.packages.titleItalic}</S.PackagesTitleItalic>
+                    </S.PackagesTitle>
+                  </div>
+                  <S.PackagesLead className="reveal">{d.packages.lead}</S.PackagesLead>
+                </S.PackagesHeader>
 
-            <S.PackagesGrid>
-              {d.packages.items.map((pkg, i) => (
-                <S.PackageCard key={i} className="reveal" $featured={pkg.featured}>
-                  {pkg.featured && <S.PackageBadge>{d.packages.mostLoved}</S.PackageBadge>}
-                  <S.PackageLabel>{d.packages.packageLabel}</S.PackageLabel>
-                  <S.PackageName>{pkg.name}</S.PackageName>
-                  <S.PackageTagline>{pkg.tagline}</S.PackageTagline>
-                  <S.PackagePrice>{pkg.price}</S.PackagePrice>
-                  <S.PackageDivider $featured={pkg.featured} />
-                  <S.PackageFeatures>
-                    {pkg.features.map((feature, fi) => (
-                      <S.PackageFeatureItem key={fi}>
-                        <S.PackageDot />
-                        {feature}
-                      </S.PackageFeatureItem>
-                    ))}
-                  </S.PackageFeatures>
-                  <S.PackageCta type="button" $featured={pkg.featured} onClick={() => scrollToId('creator-form')}>
-                    {d.packages.cta}
-                    <S.PackageCtaIcon $featured={pkg.featured} aria-hidden="true">→</S.PackageCtaIcon>
-                  </S.PackageCta>
-                </S.PackageCard>
-              ))}
-            </S.PackagesGrid>
-          </S.Inner>
-        </S.PackagesSection>
+                <S.PackagesGrid>
+                  {d.packages.items.map((pkg, i) => (
+                    <S.PackageCard key={i} className="reveal" $featured={pkg.featured}>
+                      {pkg.featured && <S.PackageBadge>{d.packages.mostLoved}</S.PackageBadge>}
+                      <S.PackageLabel>{d.packages.packageLabel}</S.PackageLabel>
+                      <S.PackageName>{pkg.name}</S.PackageName>
+                      <S.PackageTagline>{pkg.tagline}</S.PackageTagline>
+                      <S.PackagePrice>{pkg.price}</S.PackagePrice>
+                      <S.PackageDivider $featured={pkg.featured} />
+                      <S.PackageFeatures>
+                        {pkg.features.map((feature, fi) => (
+                          <S.PackageFeatureItem key={fi}>
+                            <S.PackageDot />
+                            {feature}
+                          </S.PackageFeatureItem>
+                        ))}
+                      </S.PackageFeatures>
+                      <S.PackageCta type="button" $featured={pkg.featured} onClick={() => scrollToId('creator-form')}>
+                        {d.packages.cta}
+                        <S.PackageCtaIcon $featured={pkg.featured} aria-hidden="true">→</S.PackageCtaIcon>
+                      </S.PackageCta>
+                    </S.PackageCard>
+                  ))}
+                </S.PackagesGrid>
+              </S.Inner>
+            </S.PackagesSection>
+          </>
+        )}
 
         {/* LET'S WORK TOGETHER */}
         <S.FormSection id="creator-form" aria-labelledby="cc-form-heading">
@@ -488,23 +534,6 @@ export default function ContentCreator() {
       </S.PageRoot>
 
       <Footer variant="creator" />
-
-      {activeVideo !== null && (
-        <S.LightboxOverlay onClick={() => setActiveVideo(null)}>
-          <S.LightboxContent onClick={(e) => e.stopPropagation()}>
-            <S.LightboxClose type="button" aria-label="Close video" onClick={() => setActiveVideo(null)}>✕</S.LightboxClose>
-            <S.LightboxVideo
-              key={videoSources[activeVideo]}
-              src={videoSources[activeVideo]}
-              controls
-              autoPlay
-              playsInline
-            />
-            <S.LightboxCaption>{d.videos.items[activeVideo].title}</S.LightboxCaption>
-            <S.LightboxMeta>{d.videos.items[activeVideo].meta}</S.LightboxMeta>
-          </S.LightboxContent>
-        </S.LightboxOverlay>
-      )}
     </>
   );
 }

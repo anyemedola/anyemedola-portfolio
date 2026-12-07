@@ -547,30 +547,102 @@
       "back": "Portfolio"
     },
     "hero": {
-      "eyebrow": "Content Creator",
+      "firstName": "Any",
+      "lastName": "Medola",
+      "tagline": [
+        "ugc creator",
+        "influencer"
+      ],
       "handle": "@anyemedola",
       "handle2": "+ @anyinsicily",
-      "desc": "I'm Any Medola, a UGC content creator with an editorial eye. I work with brands that want to build a digital presence with truth — without losing aesthetic care.",
-      "desc2": "Every project is treated like a small editorial: from natural light to the pace of the cut, everything is chosen to feel close, but never careless.",
       "ctaWork": "View Work",
       "ctaContact": "Get in Touch"
     },
     "stats": {
-      "stat1Num": "4.8K",
+      "eyebrow": "Reach",
+      "title": "The numbers don't lie",
+      "stat1Num": "5K",
       "stat1Label": "Followers @anyemedola",
       "stat2Num": "2.1K",
       "stat2Label": "Followers @anyinsicily",
       "stat3Num": "4M+",
       "stat3Label": "Views, top videos",
-      "stat4Num": "600K",
-      "stat4Label": "Monthly reach, combined"
+      "stat4Num": "850K",
+      "stat4Label": "Monthly reach, combined",
+      "viral": {
+        "eyebrow": "Viral",
+        "title": "Videos that went viral",
+        "monthLabel": "views in the last 30 days",
+        "monthViewers": "people reached",
+        "monthReels": "views on reels alone",
+        "views": "views",
+        "metrics": {
+          "likes": "likes",
+          "saves": "saves",
+          "shares": "shares",
+          "reach": "accounts reached",
+          "viewers": "viewers",
+          "follows": "new followers",
+          "fullWatch": "watched to the end"
+        }
+      }
     },
     "about": {
-      "title": "About",
-      "p1": "I didn’t start creating when I arrived in Sicily — I brought creation with me.",
-      "p2": "Before the island, I was a model in Brazil, shaping stories for small brands that trusted my voice. After the move, I turned my camera toward the everyday: makeup unboxings, book reviews, and the chapters of my own journey.",
-      "p3": "My creativity is Brazilian, my communication is instinctive, and my curiosity is multilingual. I speak five languages, I’m learning a sixth, and I film in the ones that feel right for the moment.",
-      "p4": "I chase stories not because they’re beautiful, but because they’re real — and because I know how to turn them into something people want to watch."
+      "title": "Hi, I’m Any!",
+      "notesLeft": [
+        "**Passionate** about travel, books and beauty.",
+        "**Based in Ragusa**, Sicily — Italy.",
+        "I believe the **best content** tells stories, not just sells."
+      ],
+      "notesRight": [
+        "**Specialist** in creating **content** with an editorial, authentic look.",
+        "I speak **five languages** and film in the one that fits your brand.",
+        "My **goal** is to create campaigns that build **real connection** between brands and people."
+      ]
+    },
+    "niches": {
+      "eyebrow": "What I create",
+      "title": "Niches",
+      "items": {
+        "lifestyle": {
+          "label": "lifestyle",
+          "desc": "Routines, unboxings and everyday life."
+        },
+        "beauty-fashion": {
+          "label": "beauty & fashion",
+          "desc": "Makeup, hair, skincare and outfits."
+        },
+        "travel": {
+          "label": "travel & experiences",
+          "desc": "Tours, itineraries and experiences around the world."
+        },
+        "food-drinks": {
+          "label": "food & drinks",
+          "desc": "Recipes and restaurant reviews."
+        },
+        "tech": {
+          "label": "tech & apps",
+          "desc": "App and tech reviews and tutorials."
+        },
+        "education": {
+          "label": "education",
+          "desc": "Languages, learning and educational content."
+        },
+        "finance": {
+          "label": "finance",
+          "desc": "Money, exchange and financial life."
+        },
+        "talking-heads": {
+          "label": "talking heads",
+          "desc": "Videos speaking straight to camera."
+        }
+      },
+      "page": {
+        "back": "Content Creator",
+        "eyebrow": "Niche",
+        "empty": "Videos coming soon ✦",
+        "cta": "I want this content"
+      }
     },
     "process": {
       "eyebrow": "How I Work",
